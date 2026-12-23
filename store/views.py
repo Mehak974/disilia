@@ -4,7 +4,7 @@ from .models import Category, Subcategory, Product
 
 def search(request):
     query = request.GET.get('q', '')
-    products = Product.objects.filter(is_active=True)
+    products = Product.objects.filter(is_active=True).select_related('subcategory', 'subcategory__category')
     
     if query:
         products = products.filter(
@@ -37,7 +37,7 @@ def home(request):
 def catalog(request, category_slug=None):
     category = None
     categories = Category.objects.all()
-    products = Product.objects.filter(is_active=True)
+    products = Product.objects.filter(is_active=True).select_related('subcategory', 'subcategory__category')
     if category_slug:
         category = get_object_or_404(Category, slug=category_slug)
         products = products.filter(subcategory__category=category)
