@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "disilia_core/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "disilia_core/wsgi.py"
+    }
+  ]
+}
