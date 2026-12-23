@@ -8,4 +8,4 @@ stripe
 whitenoise
 gunicorn
 dj-database-url
-mysqlclient
+pymysql
